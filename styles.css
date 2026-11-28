@@ -1571,3 +1571,178 @@ html:not(.js) .wa-float { opacity: 1; visibility: visible; transform: none; }
   .signup__intro { gap: clamp(8px, 1.6vh, 18px); }
   .signup__intro .wa-alt { padding: 14px 18px; gap: 8px; }
 }
+
+/* 24. PROTOTIPO: SHOPPERTAINMENT CON RECOMPENSAS (v2.5) =====================
+   Descubrimiento continuo, micro-recompensas (puntos, misión, regalo, envío
+   gratis) y ofertas con reloj hasta el cierre real de la farmacia.
+   Coral solo en urgencia (descuentos, reloj, últimas unidades). */
+
+/* El panel de la app tiene alto fijo y se desplaza por dentro (feed continuo) */
+@media (max-width: 1023px) {
+  .app__panels { max-height: min(640px, 78vh); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* Barra de recompensas fija arriba del panel */
+.rewards {
+  position: sticky; top: -14px; z-index: 3; display: grid; gap: 8px;
+  margin: -14px -14px 12px; padding: 10px 14px;
+  border-bottom: 1.5px solid var(--line); background: rgba(255, 253, 249, 0.96);
+}
+@media (min-width: 1024px) { .rewards { top: -18px; margin: -18px -18px 14px; padding: 10px 18px; } }
+.rewards:empty { display: none; }
+.rewards__row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rewards__chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px;
+  border: 1.5px solid var(--ink); border-radius: var(--pill); background: var(--surface);
+  font-size: 0.75rem; font-weight: 700; line-height: 1.5; white-space: nowrap;
+}
+.rewards__chip b { font-family: var(--font-display); font-weight: 800; }
+.rewards__chip em { font-style: normal; font-weight: 800; color: var(--primary); }
+.rewards__chip--coin { background: var(--butter); }
+.rewards__chip--coupon { background: var(--lime); }
+.rewards__ship { display: grid; gap: 5px; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); }
+.rewards__ship b { color: var(--ink); }
+.rewards__bar { display: block; height: 8px; overflow: hidden; border: 1.5px solid var(--ink); border-radius: var(--pill); background: var(--surface); }
+.rewards__bar i { display: block; height: 100%; background: var(--primary); transform-origin: left; transition: transform 0.5s var(--ease); }
+
+/* Regalo del día + misión */
+.perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.perk {
+  position: relative; display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 10px;
+  border: var(--b); border-radius: 14px; background: var(--surface); text-align: left; color: var(--ink);
+}
+.perk__emoji { font-size: 1.55rem; line-height: 1; }
+.perk__text { display: grid; min-width: 0; font-size: 0.78rem; line-height: 1.25; }
+.perk__text b { font-family: var(--font-display); font-size: 0.86rem; font-weight: 800; }
+.perk__text small { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); }
+.perk--gift { background: var(--lilac); box-shadow: var(--sh-s); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.perk--gift:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.perk--gift.is-open { background: var(--lime); box-shadow: none; cursor: default; transform: none; }
+.perk--gift:not(.is-open) .perk__emoji { animation: giftWiggle 2.6s ease-in-out infinite; }
+.perk--gift.is-shaking .perk__emoji { animation: giftShake 0.5s ease-in-out; }
+.perk--mission { background: var(--butter); }
+.perk--mission.is-done { background: var(--mint); }
+.perk__dots { display: flex; gap: 3px; margin-left: auto; }
+.perk__dots i { width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--surface); transition: transform 0.3s var(--spring); }
+.perk__dots i.on { background: var(--primary); transform: scale(1.15); }
+@container (max-width: 420px) { .perks { grid-template-columns: 1fr; } }
+
+/* Ofertas relámpago */
+.flash { display: grid; gap: 8px; padding: 10px; border: var(--b); border-radius: 16px; background: var(--urgent-bg); }
+.flash__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.flash__title { font-family: var(--font-display); font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.flash__clock { font-size: 0.75rem; font-weight: 700; color: var(--urgent-text); }
+.flash__clock b { display: inline-block; min-width: 5.2em; padding: 1px 6px; border-radius: 6px; background: var(--ink); color: var(--lime); font-variant-numeric: tabular-nums; text-align: center; }
+.flash__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.flash-card {
+  position: relative; display: grid; align-content: start; gap: 3px; padding: 8px;
+  border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface); scroll-snap-align: start;
+}
+.flash-card__emoji { display: grid; place-items: center; height: 54px; border-radius: 9px; background: var(--bg); font-size: 1.9rem; }
+.flash-card__off, .deal__off {
+  position: absolute; top: 6px; left: 6px; padding: 1px 6px; border-radius: 6px;
+  background: var(--accent); font-size: 0.7rem; font-weight: 800; color: #fff;
+}
+.flash-card__price { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; }
+.flash-card__name { overflow: hidden; font-size: 0.72rem; font-weight: 700; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
+.flash-card__bar { display: block; height: 6px; overflow: hidden; border-radius: var(--pill); background: var(--urgent-bg); }
+.flash-card__bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+.flash-card__sold { font-size: 0.68rem; font-weight: 700; color: var(--urgent-text); }
+
+/* Categorías */
+.cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.cat {
+  display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 36px; padding: 4px 12px 4px 9px;
+  border: 1.5px solid var(--ink); border-radius: var(--pill); background: var(--surface);
+  font-size: 0.8rem; font-weight: 700; color: var(--ink); transition: background-color 0.2s, transform 0.15s;
+}
+.cat:hover { transform: translateY(-1px); }
+.cat[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+
+/* Feed de descubrimiento continuo */
+.feed__title { font-family: var(--font-display); font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@container (min-width: 560px) { .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.deal {
+  --c: var(--primary); --t: #ECFDF3;
+  position: relative; display: grid; align-content: start; gap: 3px; padding: 8px;
+  border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface);
+  animation: dealIn 0.4s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.deal:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+.deal__img { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin-bottom: 3px; border-radius: 9px; background: var(--t); }
+.deal__emoji { font-size: clamp(1.8rem, 9cqi, 2.6rem); line-height: 1; transition: transform 0.25s var(--spring); }
+.deal:hover .deal__emoji { transform: scale(1.12) rotate(-6deg); }
+.deal__low {
+  position: absolute; right: 5px; bottom: 5px; padding: 1px 6px; border-radius: 6px;
+  background: var(--urgent-bg); font-size: 0.66rem; font-weight: 800; color: var(--urgent-text);
+}
+.deal__name { font-size: 0.78rem; font-weight: 800; line-height: 1.25; }
+.deal__rate { font-size: 0.68rem; font-weight: 600; color: var(--ink-2); }
+.deal__rate span:not([aria-hidden]) { opacity: 0.8; }
+.deal__price { font-family: var(--font-display); font-size: 0.98rem; font-weight: 800; }
+.deal__price s { margin-left: 3px; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; color: var(--ink-2); }
+.deal__ship { font-size: 0.7rem; font-weight: 800; color: #11683A; }
+.deal__from { display: flex; align-items: center; gap: 5px; overflow: hidden; font-size: 0.66rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; text-overflow: ellipsis; }
+.deal__from i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--c); }
+.deal__add {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; margin-top: 4px; padding: 4px 10px;
+  border: 1.5px solid var(--c); border-radius: var(--pill); background: var(--surface);
+  font-size: 0.78rem; font-weight: 800; color: var(--c); transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+.flash-card .deal__add { --c: var(--ink); min-height: 34px; }
+.deal__add:hover, .deal__add.is-added { background: var(--c); color: #fff; }
+.deal__add:active { transform: scale(0.95); }
+.deal--skeleton { gap: 6px; min-height: 190px; overflow: hidden; border-style: dashed; animation: none; }
+.deal--skeleton span { display: block; height: 12px; border-radius: 6px; background: var(--bg-2); }
+.deal--skeleton span:first-child { height: 76px; }
+.deal--skeleton span:last-child { width: 60%; }
+.deal--skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+  animation: shimmer 1s linear infinite;
+}
+.feed__end { display: grid; place-items: center; min-height: 48px; padding: 8px 0 4px; text-align: center; }
+.feed-more { font-family: var(--font-hand); font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+.feed-end { padding: 10px 14px; border: 1.5px dashed var(--ink); border-radius: 12px; background: var(--mint-soft); font-size: 0.8rem; line-height: 1.4; }
+
+/* Micro-recompensas animadas */
+.reward-pop {
+  position: absolute; z-index: 2; right: 8px; bottom: 44px; padding: 2px 8px; border: 1.5px solid var(--ink); border-radius: var(--pill);
+  background: var(--butter); font-size: 0.75rem; font-weight: 800; pointer-events: none;
+  animation: rewardUp 0.95s var(--ease) forwards;
+}
+.app__burst { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+.app__burst span {
+  position: absolute; top: 40%; left: 50%; font-size: 1.6rem; opacity: 0;
+  animation: burst 1.2s var(--ease) var(--d, 0ms) forwards;
+}
+
+/* Carrito con recompensas */
+.cart-item__icon--emoji { font-size: 1.15rem; line-height: 1; }
+.cart-item__tag { margin-left: 4px; padding: 0 5px; border-radius: 5px; background: var(--lime); font-size: 0.66rem; font-weight: 800; }
+.cart__discount span:last-child { font-weight: 800; color: #11683A; }
+.cart__save, .cart__points { padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; text-align: center; }
+.cart__save { background: var(--mint-soft); color: #11683A; }
+.cart__points { background: var(--butter); }
+.cart-empty__icon { font-size: 2rem; }
+.cart-done__icon--emoji { font-size: 2.4rem; line-height: 1; }
+
+@keyframes dealIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes rewardUp { 0% { opacity: 0; transform: translateY(6px) scale(0.8); } 20% { opacity: 1; transform: translateY(0) scale(1.08); } 100% { opacity: 0; transform: translateY(-38px) scale(1); } }
+@keyframes burst {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.4) rotate(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x, 0px)), -170px) scale(1.15) rotate(var(--r, 0deg)); }
+}
+@keyframes giftWiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-12deg) scale(1.08); } 90% { transform: rotate(10deg) scale(1.08); } 94% { transform: rotate(-6deg); } }
+@keyframes giftShake { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-16deg) scale(1.2); } 50% { transform: rotate(14deg) scale(1.25); } 75% { transform: rotate(-8deg) scale(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .deal, .reward-pop, .perk--gift .perk__emoji, .deal--skeleton::after { animation: none !important; }
+  .rewards__bar i, .deal__emoji { transition: none; }
+}
+@container (max-width: 420px) { .rewards__chip--streak { display: none; } }

@@ -266,39 +266,67 @@
      6. PROTOTIPO NAVEGABLE (4 farmacias, carrito compartido, recetas, campañas)
      ------------------------------------------------------------------------ */
   // Datos de ejemplo: productos de venta libre que NO son medicamentos.
+  // Catálogo de ejemplo: solo productos de venta libre (ningún medicamento).
+  // antes = precio de lista; si existe, la tarjeta muestra el % de descuento.
   const PRODUCTOS = {
-    protector: { nombre: 'Protector solar FPS 50', detalle: 'Emulsión · 200 ml', precio: 18900, icono: 'sun' },
-    crema: { nombre: 'Crema hidratante facial', detalle: 'Piel sensible · 50 g', precio: 14500, icono: 'droplets' },
-    panales: { nombre: 'Pañales talle G', detalle: 'Pack × 36', precio: 21700, icono: 'baby' },
-    gel: { nombre: 'Alcohol en gel', detalle: 'Frasco · 250 ml', precio: 4200, icono: 'spray-can' },
-    serum: { nombre: 'Sérum antioxidante', detalle: 'Dermocosmética · 30 ml', precio: 26400, icono: 'sparkles' },
-    shampoo: { nombre: 'Shampoo neutro', detalle: 'Uso frecuente · 400 ml', precio: 7900, icono: 'bath' },
-    cepillo: { nombre: 'Cepillo dental suave', detalle: 'Pack × 2', precio: 5300, icono: 'smile' },
-    manos: { nombre: 'Crema de manos', detalle: 'Karité · 75 ml', precio: 6800, icono: 'hand-heart' },
+    protector: { nombre: 'Protector solar FPS 50', detalle: 'Emulsión · 200 ml', precio: 18900, antes: 23600, emoji: '☀️', cat: 'solar' },
+    postsolar: { nombre: 'Gel post solar con aloe', detalle: 'Gel · 250 ml', precio: 9800, antes: 12900, emoji: '🌴', cat: 'solar' },
+    repelente: { nombre: 'Repelente de mosquitos', detalle: 'Aerosol · 170 ml', precio: 8400, antes: 9900, emoji: '🦟', cat: 'solar' },
+    labial: { nombre: 'Protector labial FPS 30', detalle: 'Barra · 4 g', precio: 4600, emoji: '💋', cat: 'solar' },
+    crema: { nombre: 'Crema hidratante facial', detalle: 'Piel sensible · 50 g', precio: 14500, antes: 16900, emoji: '💧', cat: 'piel' },
+    serum: { nombre: 'Sérum antioxidante', detalle: 'Dermocosmética · 30 ml', precio: 26400, antes: 32900, emoji: '✨', cat: 'piel' },
+    micelar: { nombre: 'Agua micelar', detalle: 'Limpieza facial · 400 ml', precio: 11200, emoji: '🧖', cat: 'piel' },
+    manos: { nombre: 'Crema de manos', detalle: 'Karité · 75 ml', precio: 6800, antes: 7900, emoji: '👐', cat: 'piel' },
+    panales: { nombre: 'Pañales talle G', detalle: 'Pack × 36', precio: 21700, antes: 25500, emoji: '👶', cat: 'bebe' },
+    toallitas: { nombre: 'Toallitas húmedas', detalle: 'Pack × 80', precio: 3900, antes: 4900, emoji: '🧻', cat: 'bebe' },
+    cola: { nombre: 'Crema para la cola', detalle: 'Bebés · 90 g', precio: 7300, emoji: '🧸', cat: 'bebe' },
+    mamadera: { nombre: 'Mamadera anticólicos', detalle: '260 ml', precio: 12600, antes: 14800, emoji: '🍼', cat: 'bebe' },
+    shampoo: { nombre: 'Shampoo neutro', detalle: 'Uso frecuente · 400 ml', precio: 7900, emoji: '🛁', cat: 'higiene' },
+    gel: { nombre: 'Alcohol en gel', detalle: 'Frasco · 250 ml', precio: 4200, antes: 5600, emoji: '🧴', cat: 'higiene' },
+    desodorante: { nombre: 'Desodorante sin alcohol', detalle: 'Roll-on · 50 ml', precio: 5900, emoji: '🌸', cat: 'higiene' },
+    jabon: { nombre: 'Jabón de glicerina', detalle: 'Pack × 3', precio: 3600, antes: 4500, emoji: '🧼', cat: 'higiene' },
+    cepillo: { nombre: 'Cepillo dental suave', detalle: 'Pack × 2', precio: 5300, emoji: '🦷', cat: 'bucal' },
+    pasta: { nombre: 'Pasta dental blanqueadora', detalle: '90 g', precio: 4800, antes: 5900, emoji: '😁', cat: 'bucal' },
+    hilo: { nombre: 'Hilo dental', detalle: '50 m', precio: 3400, emoji: '🧵', cat: 'bucal' },
+    enjuague: { nombre: 'Enjuague bucal', detalle: 'Sin alcohol · 500 ml', precio: 8900, antes: 10900, emoji: '💚', cat: 'bucal' },
+    curitas: { nombre: 'Curitas surtidas', detalle: 'Caja × 20', precio: 2900, emoji: '🩹', cat: 'botiquin' },
+    termometro: { nombre: 'Termómetro digital', detalle: 'Punta flexible', precio: 9600, antes: 11900, emoji: '🌡️', cat: 'botiquin' },
+    tensiometro: { nombre: 'Tensiómetro de brazo', detalle: 'Digital automático', precio: 54900, antes: 64900, emoji: '🩺', cat: 'botiquin' },
+    barbijos: { nombre: 'Barbijos descartables', detalle: 'Caja × 10', precio: 3200, emoji: '😷', cat: 'botiquin' },
   };
+  const CATEGORIAS = [
+    { id: 'todo', nombre: 'Para vos', emoji: '🔥' },
+    { id: 'solar', nombre: 'Sol y verano', emoji: '☀️' },
+    { id: 'piel', nombre: 'Piel', emoji: '💧' },
+    { id: 'bebe', nombre: 'Bebés', emoji: '👶' },
+    { id: 'higiene', nombre: 'Higiene', emoji: '🧴' },
+    { id: 'bucal', nombre: 'Bucal', emoji: '🦷' },
+    { id: 'botiquin', nombre: 'Botiquín', emoji: '🩹' },
+  ];
+  const ENVIO_GRATIS = 30000; // envío sin cargo desde este total
 
   // Farmacias ficticias: cada una con su color, su estilo y su vidriera.
   const FARMACIAS = [
     {
-      id: 'parque', nombre: 'Farmacia Del Parque', mono: 'DP', barrio: 'Centro', distancia: '450 m',
+      id: 'parque', nombre: 'Farmacia Del Parque', mono: 'DP', barrio: 'Centro', distancia: '450 m', km: 0.45, cierre: 21,
       estado: 'Abierta hasta las 21 h', lema: 'Atención de siempre, ahora también online.',
       color: '#15803D', tint: '#ECFDF3', estilo: 'solid', slug: 'farmacia-del-parque', cercana: true,
       productos: ['protector', 'crema', 'panales', 'gel'],
     },
     {
-      id: 'alameda', nombre: 'Farmacia Alameda', mono: 'AL', barrio: 'Pichincha', distancia: '1,2 km',
+      id: 'alameda', nombre: 'Farmacia Alameda', mono: 'AL', barrio: 'Pichincha', distancia: '1,2 km', km: 1.2, cierre: 20,
       estado: 'Abierta hasta las 20 h', lema: 'Dermocosmética y cuidado diario.',
       color: '#6D28D9', tint: '#F5F3FF', estilo: 'soft', slug: 'farmacia-alameda',
       productos: ['serum', 'crema', 'shampoo', 'manos'],
     },
     {
-      id: 'nogal', nombre: 'Farmacia El Nogal', mono: 'EN', barrio: 'Echesortu', distancia: '2,1 km',
+      id: 'nogal', nombre: 'Farmacia El Nogal', mono: 'EN', barrio: 'Echesortu', distancia: '2,1 km', km: 2.1, cierre: 23,
       estado: 'Abierta hasta las 23 h', lema: 'La farmacia de la familia, en el barrio de siempre.',
       color: '#BE123C', tint: '#FFF1F2', estilo: 'split', slug: 'farmacia-el-nogal',
       productos: ['panales', 'cepillo', 'gel', 'protector'],
     },
     {
-      id: 'aromos', nombre: 'Farmacia Los Aromos', mono: 'LA', barrio: 'Fisherton', distancia: '7,4 km',
+      id: 'aromos', nombre: 'Farmacia Los Aromos', mono: 'LA', barrio: 'Fisherton', distancia: '7,4 km', km: 7.4, cierre: 32,
       estado: 'De turno esta noche', lema: 'De turno para todo el oeste.',
       color: '#1D4ED8', tint: '#EFF6FF', estilo: 'gradient', slug: 'farmacia-los-aromos',
       productos: ['protector', 'shampoo', 'cepillo', 'serum'],
@@ -327,6 +355,7 @@
     let vistaCarrito = 'carrito'; // 'carrito' | 'listo'
     let ultimoPedido = [];
     let numeroPedido = 2041;
+    let ultimosPuntos = 0;
     let appToastTimer;
     const carrito = new Map(); // "farmacia:producto" -> cantidad
     const entrega = new Map(); // farmacia -> 'retiro' | 'envio'
@@ -335,8 +364,7 @@
       carrito.clear();
       entrega.clear();
       carrito.set('parque:protector', 1);
-      carrito.set('parque:gel', 2);
-      carrito.set('alameda:serum', 1);
+      carrito.set('alameda:jabon', 1);
       entrega.set('parque', 'retiro');
       entrega.set('alameda', 'envio');
     };
@@ -375,6 +403,8 @@
         tablist.scrollTo({ left: tab.offsetLeft - 16, behavior: scrollBehavior() });
       }
       const key = tab.dataset.tab;
+      const scroller = $('.app__panels', root);
+      if (scroller) scroller.scrollTop = 0;
       setUrl(key);
       if (key === 'carrito') renderCart();
       if (key === 'recetas' && !chatPlayed) playChat();
@@ -391,12 +421,173 @@
       selectTab(tabs[next], true);
     });
 
-    /* Tienda de cada farmacia -------------------------------------------- */
+    /* Tienda: descubrimiento, recompensas y ofertas del día ---------------- */
+    // Las mecánicas son honestas: el reloj de ofertas cuenta hasta el cierre real
+    // de la farmacia, los puntos y el envío gratis salen del carrito y solo hay
+    // productos de venta libre. Stock y «vecinos que lo compraron» son de ejemplo.
+    const panelsEl = $('.app__panels', root);
+    const rewardsEl = $('[data-rewards]', root);
+    const appEl = $('.app', root);
+    const LOTE = 8;
+    let categoria = 'todo';
+    let feedPares = [];
+    let feedPos = 0;
+    let feedObserver = null;
+    let flashTimer = null;
+    let regaloAbierto = false;
+    let cupon = false;
+    let puntos = 1250;
+    let agregadosHoy = 0;
+    let misionCumplida = false;
+
+    const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i += 1) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+    const entre = (seed, min, max) => min + (hash(seed) % (max - min + 1));
+    const descuento = (p) => (p.antes ? Math.round((1 - p.precio / p.antes) * 100) : 0);
+    const meta = (f, id) => {
+      const s = f.id + id;
+      return {
+        stock: entre(s + 's', 2, 26),
+        vendidos: entre(s + 'v', 4, 46),
+        rating: (43 + entre(s + 'r', 0, 6)) / 10,
+        opiniones: entre(s + 'o', 12, 480),
+      };
+    };
+    const coma = (n) => n.toFixed(1).replace('.', ',');
+    const miles = (n) => n.toLocaleString('es-AR');
+
+    function totales() {
+      let subtotal = 0; let ahorro = 0; let desCupon = 0;
+      carrito.forEach((qty, key) => {
+        const p = PRODUCTOS[key.split(':')[1]];
+        if (!p) return;
+        subtotal += p.precio * qty;
+        if (p.antes) ahorro += (p.antes - p.precio) * qty;
+        if (cupon && p.cat === 'solar') desCupon += Math.round(p.precio * qty * 0.1);
+      });
+      const neto = subtotal - desCupon;
+      return { subtotal, desCupon, ahorro: ahorro + desCupon, neto, puntos: Math.round(neto / 100), gratis: neto >= ENVIO_GRATIS };
+    }
+
+    function renderRewards() {
+      if (!rewardsEl) return;
+      const t = totales();
+      const falta = Math.max(0, ENVIO_GRATIS - t.neto);
+      const pct = Math.min(1, t.neto / ENVIO_GRATIS);
+      rewardsEl.innerHTML = `
+        <div class="rewards__row">
+          <span class="rewards__chip rewards__chip--coin"><span aria-hidden="true">🪙</span><b>${miles(puntos)}</b> puntos${t.puntos ? ` <em>+${miles(t.puntos)}</em>` : ''}</span>
+          <span class="rewards__chip rewards__chip--streak"><span aria-hidden="true">🔥</span>Racha de 3 semanas</span>
+          ${cupon ? '<span class="rewards__chip rewards__chip--coupon"><span aria-hidden="true">🎟️</span>Cupón activo</span>' : ''}
+        </div>
+        <div class="rewards__ship" role="status">
+          <span class="rewards__ship-text">${t.gratis ? '🎉 <b>¡Tenés envío gratis!</b> en todo el pedido' : `🛵 Te faltan <b>${money.format(falta)}</b> para envío gratis`}</span>
+          <span class="rewards__bar" aria-hidden="true"><i style="transform:scaleX(${pct.toFixed(3)})"></i></span>
+        </div>`;
+    }
+
+    function segundosHastaCierre(f) {
+      let h = 0; let m = 0; let s = 0;
+      try {
+        const partes = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+        const v = (t) => Number(partes.find((x) => x.type === t).value);
+        h = v('hour'); m = v('minute'); s = v('second');
+      } catch (error) { const d = new Date(); h = d.getHours(); m = d.getMinutes(); s = d.getSeconds(); }
+      let resto = f.cierre * 3600 - (h * 3600 + m * 60 + s);
+      if (resto > 86400) resto -= 86400;
+      return resto;
+    }
+    const reloj = (seg) => [Math.floor(seg / 3600), Math.floor((seg % 3600) / 60), seg % 60].map((n) => String(n).padStart(2, '0')).join(':');
+
+    function tickFlash() {
+      const el = $('[data-flash-clock]', storeEl);
+      if (!el) return;
+      const seg = segundosHastaCierre(actual);
+      el.textContent = seg > 0 ? reloj(seg) : 'cerrada';
+    }
+
+    function tarjeta(f, id, i) {
+      const p = PRODUCTOS[id];
+      const m = meta(f, id);
+      const off = descuento(p);
+      const cerca = f.km <= 3;
+      return `
+        <article class="deal" style="--c:${f.color};--t:${f.tint};--i:${i % LOTE}" aria-label="${p.nombre}, ${money.format(p.precio)}, de ${f.nombre}">
+          <div class="deal__img" aria-hidden="true">
+            <span class="deal__emoji">${p.emoji}</span>
+            ${off ? `<span class="deal__off">-${off}%</span>` : ''}
+            ${m.stock <= 5 ? `<span class="deal__low">⏳ Quedan ${m.stock}</span>` : ''}
+          </div>
+          <p class="deal__name">${p.nombre}</p>
+          <p class="deal__rate"><span aria-hidden="true">⭐</span> ${coma(m.rating)} <span>(${m.opiniones})</span> · <span aria-hidden="true">🔥</span> ${m.vendidos} hoy</p>
+          <p class="deal__price">${money.format(p.precio)}${p.antes ? ` <s>${money.format(p.antes)}</s>` : ''}</p>
+          <p class="deal__ship">${cerca ? '🛵 Llega hoy' : '🏪 Retiralo hoy'}</p>
+          <p class="deal__from"><i aria-hidden="true"></i>${f.nombre.replace('Farmacia ', '')} · ${f.distancia}</p>
+          <button type="button" class="deal__add" data-add="${id}" data-f="${f.id}" aria-label="Agregar ${p.nombre} de ${f.nombre}">Agregar <span aria-hidden="true">+</span></button>
+        </article>`;
+    }
+
+    function armarFeed() {
+      const ids = Object.keys(PRODUCTOS).filter((id) => categoria === 'todo' || PRODUCTOS[id].cat === categoria);
+      const orden = (f) => ids.map((id) => [f, id]).sort((a, b) => hash(f.id + a[1]) - hash(f.id + b[1]));
+      const otras = FARMACIAS.filter((f) => f !== actual).sort((a, b) => a.km - b.km);
+      const resto = otras.flatMap(orden).sort((a, b) => hash(a[0].id + a[1] + 'x') - hash(b[0].id + b[1] + 'x'));
+      feedPares = orden(actual).concat(resto);
+      feedPos = 0;
+    }
+
+    function cargarLote(inmediato) {
+      const feed = $('[data-feed]', storeEl);
+      const sentinel = $('[data-feed-end]', storeEl);
+      if (!feed || !sentinel || feed.dataset.cargando === '1') return;
+      if (feedPos >= feedPares.length) return;
+      feed.dataset.cargando = '1';
+      feed.setAttribute('aria-busy', 'true');
+      const skeletons = inmediato ? '' : Array.from({ length: 4 }, () => '<div class="deal deal--skeleton" aria-hidden="true"><span></span><span></span><span></span></div>').join('');
+      if (skeletons) feed.insertAdjacentHTML('beforeend', skeletons);
+      const poner = () => {
+        $$('.deal--skeleton', feed).forEach((s) => s.remove());
+        const lote = feedPares.slice(feedPos, feedPos + LOTE);
+        feed.insertAdjacentHTML('beforeend', lote.map(([f, id], i) => tarjeta(f, id, feedPos + i)).join(''));
+        feedPos += lote.length;
+        feed.dataset.cargando = '';
+        feed.setAttribute('aria-busy', 'false');
+        if (feedPos >= feedPares.length) {
+          sentinel.innerHTML = '<p class="feed-end"><span aria-hidden="true">🎉</span> <b>¡Viste todo lo de tu barrio por hoy!</b><br>Mañana a las 8 h hay ofertas nuevas.</p>';
+          if (feedObserver) feedObserver.disconnect();
+        }
+      };
+      if (inmediato || reduceMotion()) poner(); else setTimeout(poner, 650);
+    }
+
+    function iniciarFeed() {
+      if (feedObserver) feedObserver.disconnect();
+      armarFeed();
+      const feed = $('[data-feed]', storeEl);
+      const sentinel = $('[data-feed-end]', storeEl);
+      if (!feed || !sentinel) return;
+      feed.innerHTML = '';
+      sentinel.innerHTML = '<span class="feed-more">Deslizá para descubrir más <span aria-hidden="true">👇</span></span>';
+      cargarLote(true);
+      if (!('IntersectionObserver' in window)) {
+        while (feedPos < feedPares.length) cargarLote(true);
+        return;
+      }
+      const scrollable = panelsEl && getComputedStyle(panelsEl).overflowY !== 'visible';
+      feedObserver = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) cargarLote(false);
+      }, { root: scrollable ? panelsEl : null, rootMargin: '0px 0px 160px 0px' });
+      feedObserver.observe(sentinel);
+    }
+
     function renderStore() {
       const f = actual;
       storeEl.style.setProperty('--c', f.color);
       storeEl.style.setProperty('--t', f.tint);
       storeEl.dataset.estilo = f.estilo;
+      const flash = Object.keys(PRODUCTOS)
+        .filter((id) => PRODUCTOS[id].antes)
+        .sort((a, b) => descuento(PRODUCTOS[b]) - descuento(PRODUCTOS[a]) || hash(f.id + a) - hash(f.id + b))
+        .slice(0, 5);
       storeEl.innerHTML = `
         <div class="store__hero">
           <span class="store__mono" aria-hidden="true">${f.mono}</span>
@@ -410,24 +601,58 @@
           <span class="store__status"><span class="status-dot" aria-hidden="true"></span>${f.estado}</span>
           <span class="store__tagline">“${f.lema}”</span>
         </div>
-        <div class="store__products">
-          ${f.productos.map((id) => {
-            const p = PRODUCTOS[id];
-            return `
-              <article class="product">
-                <div class="product__img" aria-hidden="true"><i data-lucide="${p.icono}"></i></div>
-                <p class="product__name">${p.nombre}</p>
-                <p class="product__detail">${p.detalle}</p>
-                <div class="product__foot">
-                  <span class="product__price">${money.format(p.precio)}</span>
-                  <button type="button" class="product__add" data-add="${id}" aria-label="Agregar ${p.nombre}">
-                    <i data-lucide="plus"></i>Agregar
-                  </button>
-                </div>
-              </article>`;
-          }).join('')}
-        </div>`;
+
+        <div class="perks">
+          <button type="button" class="perk perk--gift${regaloAbierto ? ' is-open' : ''}" data-gift ${regaloAbierto ? 'aria-disabled="true"' : ''}>
+            <span class="perk__emoji" aria-hidden="true">${regaloAbierto ? '🎟️' : '🎁'}</span>
+            <span class="perk__text">${regaloAbierto
+              ? '<b>10% OFF en Sol y verano ☀️</b><small>Cupón activo: se aplica en el carrito</small>'
+              : '<b>Tu regalo del día</b><small>Tocá para abrirlo</small>'}</span>
+          </button>
+          <div class="perk perk--mission${misionCumplida ? ' is-done' : ''}">
+            <span class="perk__emoji" aria-hidden="true">${misionCumplida ? '🏆' : '🎯'}</span>
+            <span class="perk__text"><b>${misionCumplida ? '¡Misión cumplida!' : 'Misión: sumá 3 productos'}</b>
+              <small>${misionCumplida ? 'Ganaste 🪙 300 puntos' : `🪙 +300 puntos · ${Math.min(agregadosHoy, 3)}/3`}</small></span>
+            <span class="perk__dots" aria-hidden="true">${[0, 1, 2].map((i) => `<i class="${i < agregadosHoy ? 'on' : ''}"></i>`).join('')}</span>
+          </div>
+        </div>
+
+        <section class="flash" aria-label="Ofertas relámpago">
+          <div class="flash__head">
+            <p class="flash__title"><span aria-hidden="true">⚡</span> Ofertas relámpago</p>
+            <p class="flash__clock">Terminan al cierre en <b data-flash-clock>--:--:--</b></p>
+          </div>
+          <div class="flash__row">
+            ${flash.map((id) => {
+              const p = PRODUCTOS[id];
+              const vendido = entre(f.id + id + 'f', 52, 94);
+              return `
+                <article class="flash-card" aria-label="${p.nombre}, ${money.format(p.precio)}">
+                  <span class="flash-card__emoji" aria-hidden="true">${p.emoji}</span>
+                  <span class="flash-card__off">-${descuento(p)}%</span>
+                  <p class="flash-card__price">${money.format(p.precio)}</p>
+                  <p class="flash-card__name">${p.nombre}</p>
+                  <span class="flash-card__bar" aria-hidden="true"><i style="transform:scaleX(${(vendido / 100).toFixed(2)})"></i></span>
+                  <p class="flash-card__sold">🔥 ${vendido}% vendido</p>
+                  <button type="button" class="deal__add" data-add="${id}" data-f="${f.id}" aria-label="Agregar ${p.nombre}">Agregar <span aria-hidden="true">+</span></button>
+                </article>`;
+            }).join('')}
+          </div>
+        </section>
+
+        <div class="cats" role="group" aria-label="Categorías">
+          ${CATEGORIAS.map((c) => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${c.id === categoria}"><span aria-hidden="true">${c.emoji}</span>${c.nombre}</button>`).join('')}
+        </div>
+
+        <p class="feed__title"><span aria-hidden="true">✨</span> Descubrí más en tu barrio</p>
+        <div class="feed" data-feed role="feed" aria-label="Productos de las farmacias de la red" aria-busy="false"></div>
+        <div class="feed__end" data-feed-end></div>`;
       renderIcons(storeEl);
+      renderRewards();
+      clearInterval(flashTimer);
+      tickFlash();
+      flashTimer = setInterval(tickFlash, 1000);
+      iniciarFeed();
     }
 
     chips.forEach((chip) => chip.addEventListener('click', () => {
@@ -435,23 +660,46 @@
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
       renderStore();
       setUrl('tienda');
+      if (panelsEl) panelsEl.scrollTo({ top: 0, behavior: scrollBehavior() });
     }));
 
-    function showAppToast() {
+    function showAppToast(texto, conCarrito = true) {
       if (!appToast) return;
       const text = document.createElement('span');
-      text.textContent = 'Agregado al carrito';
-      const go = document.createElement('button');
-      go.type = 'button';
-      go.textContent = 'Ver carrito';
-      go.addEventListener('click', () => {
-        appToast.classList.remove('is-visible');
-        selectTab(tabByKey.carrito, true);
-      });
-      appToast.replaceChildren(text, go);
+      text.textContent = texto || 'Agregado al carrito';
+      const nodos = [text];
+      if (conCarrito) {
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.textContent = 'Ver carrito';
+        go.addEventListener('click', () => {
+          appToast.classList.remove('is-visible');
+          selectTab(tabByKey.carrito, true);
+        });
+        nodos.push(go);
+      }
+      appToast.replaceChildren(...nodos);
       appToast.classList.add('is-visible');
       clearTimeout(appToastTimer);
       appToastTimer = setTimeout(() => appToast.classList.remove('is-visible'), 2800);
+    }
+
+    // Lluvia corta de emojis para las micro-recompensas (solo transform/opacity).
+    function festejar(emojis) {
+      if (!appEl || reduceMotion()) return;
+      const capa = document.createElement('div');
+      capa.className = 'app__burst';
+      capa.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 14; i += 1) {
+        const e = document.createElement('span');
+        e.textContent = emojis[i % emojis.length];
+        e.style.setProperty('--x', `${(i % 7) * 34 - 102 + entre(String(i) + Date.now(), -12, 12)}px`);
+        e.style.setProperty('--d', `${i * 35}ms`);
+        e.style.setProperty('--r', `${entre(String(i * 7) + Date.now(), -40, 40)}deg`);
+        capa.appendChild(e);
+      }
+      appEl.appendChild(capa);
+      setTimeout(() => capa.remove(), 1400);
     }
 
     function updateCount(bump) {
@@ -464,26 +712,84 @@
         void countEl.offsetWidth; // reinicia la animación
         countEl.classList.add('is-bump');
       }
+      renderRewards();
     }
 
     storeEl.addEventListener('click', (event) => {
+      const cat = event.target.closest('[data-cat]');
+      if (cat) {
+        categoria = cat.dataset.cat;
+        $$('[data-cat]', storeEl).forEach((c) => c.setAttribute('aria-pressed', String(c === cat)));
+        iniciarFeed();
+        return;
+      }
+      const gift = event.target.closest('[data-gift]');
+      if (gift) {
+        if (regaloAbierto) return;
+        gift.classList.add('is-shaking');
+        setTimeout(() => {
+          regaloAbierto = true;
+          cupon = true;
+          gift.classList.remove('is-shaking');
+          gift.classList.add('is-open');
+          gift.setAttribute('aria-disabled', 'true');
+          $('.perk__emoji', gift).textContent = '🎟️';
+          $('.perk__text', gift).innerHTML = '<b>10% OFF en Sol y verano ☀️</b><small>Cupón activo: se aplica en el carrito</small>';
+          festejar(['🎉', '☀️', '✨', '🎟️']);
+          showAppToast('🎁 ¡Ganaste 10% OFF en Sol y verano!', false);
+          renderRewards();
+        }, reduceMotion() ? 0 : 550);
+        return;
+      }
       const btn = event.target.closest('[data-add]');
       if (!btn) return;
-      const key = `${actual.id}:${btn.dataset.add}`;
+      const f = byId[btn.dataset.f] || actual;
+      const p = PRODUCTOS[btn.dataset.add];
+      const key = `${f.id}:${btn.dataset.add}`;
       if (vistaCarrito === 'listo') { vistaCarrito = 'carrito'; }
+      const antesGratis = totales().gratis;
       carrito.set(key, (carrito.get(key) || 0) + 1);
-      if (!entrega.has(actual.id)) entrega.set(actual.id, 'retiro');
+      if (!entrega.has(f.id)) entrega.set(f.id, f.km <= 3 ? 'envio' : 'retiro');
       updateCount(true);
+
+      // Micro-recompensa: los puntos que suma el producto salen flotando.
+      const card = btn.closest('.deal, .flash-card');
+      if (card && !reduceMotion()) {
+        const pop = document.createElement('span');
+        pop.className = 'reward-pop';
+        pop.setAttribute('aria-hidden', 'true');
+        pop.textContent = `+${Math.round(p.precio / 100)} 🪙`;
+        card.appendChild(pop);
+        setTimeout(() => pop.remove(), 1000);
+      }
       btn.classList.add('is-added');
-      btn.innerHTML = '<i data-lucide="check"></i>Agregado';
-      renderIcons(btn);
+      btn.innerHTML = 'Agregado <span aria-hidden="true">✓</span>';
       clearTimeout(btn._resetTimer);
       btn._resetTimer = setTimeout(() => {
         btn.classList.remove('is-added');
-        btn.innerHTML = '<i data-lucide="plus"></i>Agregar';
-        renderIcons(btn);
-      }, 1400);
-      showAppToast();
+        btn.innerHTML = 'Agregar <span aria-hidden="true">+</span>';
+      }, 1300);
+
+      agregadosHoy += 1;
+      if (!misionCumplida && agregadosHoy >= 3) {
+        misionCumplida = true;
+        puntos += 300;
+        festejar(['🏆', '🪙', '🎉', '✨']);
+        showAppToast('🏆 ¡Misión cumplida! Ganaste 300 puntos');
+      } else if (!antesGratis && totales().gratis) {
+        festejar(['🛵', '🎉', '💚']);
+        showAppToast('🛵 ¡Desbloqueaste el envío gratis!');
+      } else {
+        showAppToast(`Agregado · sumás ${Math.round(p.precio / 100)} 🪙`);
+      }
+      const mision = $('.perk--mission', storeEl);
+      if (mision) {
+        mision.classList.toggle('is-done', misionCumplida);
+        $('.perk__emoji', mision).textContent = misionCumplida ? '🏆' : '🎯';
+        $('.perk__text', mision).innerHTML = `<b>${misionCumplida ? '¡Misión cumplida!' : 'Misión: sumá 3 productos'}</b><small>${misionCumplida ? 'Ganaste 🪙 300 puntos' : `🪙 +300 puntos · ${Math.min(agregadosHoy, 3)}/3`}</small>`;
+        $$('.perk__dots i', mision).forEach((d, i) => d.classList.toggle('on', i < agregadosHoy));
+      }
+      renderRewards();
     });
 
     cartBtn.addEventListener('click', () => selectTab(tabByKey.carrito, false));
@@ -495,26 +801,25 @@
       if (!lista.length) {
         cartEl.innerHTML = `
           <div class="cart-empty">
-            <span class="cart-empty__icon" aria-hidden="true"><i data-lucide="shopping-basket"></i></span>
+            <span class="cart-empty__icon" aria-hidden="true">🛒</span>
             <p class="cart__title">Tu carrito está vacío</p>
-            <p>Agregá productos desde cualquier farmacia de la red.</p>
+            <p>Agregá productos desde cualquier farmacia de la red y sumá puntos 🪙</p>
             <button type="button" class="app-btn app-btn--ghost" data-go-store><i data-lucide="store"></i>Ver farmacias</button>
           </div>`;
         renderIcons(cartEl);
         return;
       }
-      let subtotal = 0;
+      const t = totales();
       let envios = 0;
       const gruposHtml = lista.map(({ f, items }) => {
         const modo = entrega.get(f.id) || 'retiro';
-        if (modo === 'envio') envios += COSTO_ENVIO;
+        if (modo === 'envio' && !t.gratis) envios += COSTO_ENVIO;
         const itemsHtml = items.map(({ key, id, qty }) => {
           const p = PRODUCTOS[id];
-          subtotal += p.precio * qty;
           return `
             <li class="cart-item">
-              <span class="cart-item__icon" aria-hidden="true"><i data-lucide="${p.icono}"></i></span>
-              <span class="cart-item__name">${p.nombre}</span>
+              <span class="cart-item__icon cart-item__icon--emoji" aria-hidden="true">${p.emoji}</span>
+              <span class="cart-item__name">${p.nombre}${cupon && p.cat === 'solar' ? ' <small class="cart-item__tag">🎟️ -10%</small>' : ''}</span>
               <span class="cart-item__price">${money.format(p.precio * qty)}</span>
               <span class="qty">
                 <button type="button" data-qty="${key}" data-delta="-1" aria-label="Quitar uno: ${p.nombre}"><i data-lucide="minus"></i></button>
@@ -537,11 +842,11 @@
               <legend class="visually-hidden">Entrega del pedido de ${f.nombre}</legend>
               <label>
                 <input type="radio" name="entrega-${f.id}" value="retiro" data-entrega="${f.id}" ${modo === 'retiro' ? 'checked' : ''}>
-                <span><i data-lucide="store"></i>Retiro en mostrador</span>
+                <span>🏪 Retiro en mostrador</span>
               </label>
               <label>
                 <input type="radio" name="entrega-${f.id}" value="envio" data-entrega="${f.id}" ${modo === 'envio' ? 'checked' : ''}>
-                <span><i data-lucide="truck"></i>Envío en el día</span>
+                <span>🛵 Envío en el día${t.gratis ? ' · gratis' : ''}</span>
               </label>
             </fieldset>
           </div>`;
@@ -556,11 +861,14 @@
         <div class="cart__layout">
           <div class="cart__groups">${gruposHtml}</div>
           <div class="cart__summary">
-            <div><span>Subtotal</span><span>${money.format(subtotal)}</span></div>
-            <div><span>Envíos</span><span>${envios ? money.format(envios) : 'Sin cargo'}</span></div>
-            <div class="cart__total"><span>Total</span><span>${money.format(subtotal + envios)}</span></div>
+            <div><span>Subtotal</span><span>${money.format(t.subtotal)}</span></div>
+            ${t.desCupon ? `<div class="cart__discount"><span>🎟️ Cupón del día</span><span>-${money.format(t.desCupon)}</span></div>` : ''}
+            <div><span>Envíos</span><span>${envios ? money.format(envios) : 'Sin cargo 🎉'}</span></div>
+            <div class="cart__total"><span>Total</span><span>${money.format(t.neto + envios)}</span></div>
+            ${t.ahorro ? `<p class="cart__save">🎉 Ahorrás ${money.format(t.ahorro)} en este pedido</p>` : ''}
+            <p class="cart__points">🪙 Sumás <b>${miles(t.puntos)} puntos</b> al confirmar</p>
             <button type="button" class="app-btn" data-confirm><i data-lucide="check"></i>Confirmar pedido</button>
-            <p class="cart__hint">Cada farmacia recibe su parte del pedido, ordenada y lista para preparar.</p>
+            <p class="cart__hint">${t.gratis ? '🛵 Tu pedido tiene envío gratis.' : `🛵 Sumá ${money.format(ENVIO_GRATIS - t.neto)} más y el envío es gratis.`} Cada farmacia recibe su parte, lista para preparar.</p>
           </div>
         </div>`;
       renderIcons(cartEl);
@@ -569,14 +877,14 @@
     function renderPedidoListo() {
       cartEl.innerHTML = `
         <div class="cart-done">
-          <span class="cart-done__icon" aria-hidden="true"><i data-lucide="package-check"></i></span>
+          <span class="cart-done__icon cart-done__icon--emoji" aria-hidden="true">🎉</span>
           <p class="cart-done__title" tabindex="-1">¡Pedido enviado!</p>
-          <p>Cada farmacia recibió su parte, ordenada y lista para preparar:</p>
+          <p>Ganaste <b>🪙 ${miles(ultimosPuntos)} puntos</b>. Ya tenés ${miles(puntos)} para tu próxima compra.</p>
           <ul class="cart-done__list" role="list">
             ${ultimoPedido.map(({ f, nro, modo }) => `
               <li style="--c:${f.color}">
                 <span class="cart-group__mono" aria-hidden="true">${f.mono}</span>
-                <span><b>${f.nombre}</b>Pedido #${nro} · ${modo === 'envio' ? 'Envío en el día' : 'Retiro en mostrador'}</span>
+                <span><b>${f.nombre}</b>Pedido #${nro} · ${modo === 'envio' ? '🛵 Envío en el día' : '🏪 Retiro en mostrador'}</span>
               </li>`).join('')}
           </ul>
           <button type="button" class="app-btn app-btn--ghost" data-reset><i data-lucide="rotate-ccw"></i>Volver a empezar</button>
@@ -599,6 +907,9 @@
       }
       if (event.target.closest('[data-confirm]')) {
         ultimoPedido = grupos().map(({ f }) => ({ f, nro: numeroPedido++, modo: entrega.get(f.id) || 'retiro' }));
+        ultimosPuntos = totales().puntos;
+        puntos += ultimosPuntos;
+        festejar(['🎉', '🪙', '💚', '✨']);
         carrito.clear();
         vistaCarrito = 'listo';
         updateCount(false);
