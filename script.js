@@ -602,6 +602,13 @@
           <span class="store__tagline">“${f.lema}”</span>
         </div>
 
+        <button type="button" class="promo" data-promo="solar" aria-label="Protectores y repelentes hasta 40% off. Ver ofertas de Sol y verano">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="./assets/banner-protectores-ancho.webp" width="1600" height="330">
+            <img src="./assets/banner-protectores.webp" width="640" height="200" alt="" decoding="async">
+          </picture>
+        </button>
+
         <div class="perks">
           <button type="button" class="perk perk--gift${regaloAbierto ? ' is-open' : ''}" data-gift ${regaloAbierto ? 'aria-disabled="true"' : ''}>
             <span class="perk__emoji" aria-hidden="true">${regaloAbierto ? '🎟️' : '🎁'}</span>
@@ -721,6 +728,21 @@
         categoria = cat.dataset.cat;
         $$('[data-cat]', storeEl).forEach((c) => c.setAttribute('aria-pressed', String(c === cat)));
         iniciarFeed();
+        return;
+      }
+      const promo = event.target.closest('[data-promo]');
+      if (promo) {
+        categoria = promo.dataset.promo;
+        $$('[data-cat]', storeEl).forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === categoria)));
+        iniciarFeed();
+        // Lleva a las ofertas de la categoría, debajo de la barra de recompensas.
+        const destino = $('.feed__title', storeEl);
+        if (destino && panelsEl) {
+          const tope = rewardsEl ? rewardsEl.getBoundingClientRect().height : 0;
+          const y = panelsEl.scrollTop + destino.getBoundingClientRect().top - panelsEl.getBoundingClientRect().top - tope - 8;
+          panelsEl.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior() });
+        }
+        showAppToast('☀️ Ofertas de Sol y verano', false);
         return;
       }
       const gift = event.target.closest('[data-gift]');

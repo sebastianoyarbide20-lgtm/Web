@@ -1586,7 +1586,7 @@ html:not(.js) .wa-float { opacity: 1; visibility: visible; transform: none; }
 .rewards {
   position: sticky; top: -14px; z-index: 3; display: grid; gap: 8px;
   margin: -14px -14px 12px; padding: 10px 14px;
-  border-bottom: 1.5px solid var(--line); background: rgba(255, 253, 249, 0.96);
+  border-bottom: 1.5px solid var(--line); background: #FFFDF9;
 }
 @media (min-width: 1024px) { .rewards { top: -18px; margin: -18px -18px 14px; padding: 10px 18px; } }
 .rewards:empty { display: none; }
@@ -1746,3 +1746,14 @@ html:not(.js) .wa-float { opacity: 1; visibility: visible; transform: none; }
   .rewards__bar i, .deal__emoji { transition: none; }
 }
 @container (max-width: 420px) { .rewards__chip--streak { display: none; } }
+
+/* Banner promocional de la tienda (versión angosta en celular, ancha en computadora) */
+.promo {
+  display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: none;
+  cursor: pointer; transition: transform 0.2s var(--ease);
+}
+.promo img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 200; }
+@media (min-width: 1024px) { .promo img { aspect-ratio: 1600 / 330; } }
+.promo:hover { transform: translateY(-2px); }
+.promo:active { transform: scale(0.99); }
+.promo:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
