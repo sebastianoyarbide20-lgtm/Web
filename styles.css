@@ -820,7 +820,7 @@ i[data-lucide] { display: inline-block; width: 1.25em; height: 1.25em; flex: non
 .post__head b { font-size: 0.75rem; font-weight: 800; color: var(--ink); }
 .post__avatar { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--primary); color: var(--lime); }
 .post__avatar svg { width: 14px; height: 14px; fill: currentColor; }
-.post__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-block: 1.5px solid var(--ink); background: var(--bg-2); }
+.post__img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-block: 1.5px solid var(--ink); background: var(--bg-2); }
 .post__actions { display: flex; align-items: center; gap: 10px; padding: 8px 10px 4px; color: var(--ink); }
 .post__actions .lucide, .post__actions i[data-lucide] { width: 17px; height: 17px; }
 .post__save { margin-left: auto; }
