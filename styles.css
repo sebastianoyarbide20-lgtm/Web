@@ -1757,3 +1757,11 @@ html:not(.js) .wa-float { opacity: 1; visibility: visible; transform: none; }
 .promo:hover { transform: translateY(-2px); }
 .promo:active { transform: scale(0.99); }
 .promo:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+/* Fotos de los productos genéricos (Solenna, Brisa Sur, NoPica, Aquaterma, Velum) */
+.deal__emoji--foto { position: absolute; inset: 0; margin: auto; width: auto; height: 86%; max-width: 70%; object-fit: contain; filter: drop-shadow(2px 3px 0 rgba(13, 43, 39, 0.18)); }
+.flash-card__visual--foto { width: auto; height: 50px; object-fit: contain; }
+.cart-item__visual--foto { display: block; width: auto; height: 30px; margin: auto; object-fit: contain; }
+.store__status b { font-weight: 800; color: var(--ink); }
+/* Al enfocar con teclado, que el producto no quede tapado por la barra de recompensas */
+.app__panels { scroll-padding-top: 96px; }

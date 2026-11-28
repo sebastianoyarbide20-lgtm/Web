@@ -269,13 +269,14 @@
   // Catálogo de ejemplo: solo productos de venta libre (ningún medicamento).
   // antes = precio de lista; si existe, la tarjeta muestra el % de descuento.
   const PRODUCTOS = {
-    protector: { nombre: 'Protector solar FPS 50', detalle: 'Emulsión · 200 ml', precio: 18900, antes: 23600, emoji: '☀️', cat: 'solar' },
+    solenna: { nombre: 'Solenna Kids leche protectora FPS 50+', detalle: '250 ml · piel sensible', precio: 55994, antes: 93323, emoji: '☀️', img: 'solenna', cat: 'solar' },
+    protector: { nombre: 'Brisa Sur Sport protector FPS 50', detalle: 'Resistente al agua', precio: 20308, antes: 29012, emoji: '☀️', img: 'brisa-sur-sport', cat: 'solar' },
     postsolar: { nombre: 'Gel post solar con aloe', detalle: 'Gel · 250 ml', precio: 9800, antes: 12900, emoji: '🌴', cat: 'solar' },
-    repelente: { nombre: 'Repelente de mosquitos', detalle: 'Aerosol · 170 ml', precio: 8400, antes: 9900, emoji: '🦟', cat: 'solar' },
+    repelente: { nombre: 'NoPica Extra repelente', detalle: 'Aerosol · 170 g · 8 h', precio: 9868, antes: 13158, emoji: '🦟', img: 'nopica-extra', cat: 'solar' },
     labial: { nombre: 'Protector labial FPS 30', detalle: 'Barra · 4 g', precio: 4600, emoji: '💋', cat: 'solar' },
-    crema: { nombre: 'Crema hidratante facial', detalle: 'Piel sensible · 50 g', precio: 14500, antes: 16900, emoji: '💧', cat: 'piel' },
+    crema: { nombre: 'Velum crema hidratante intensiva', detalle: '236 ml', precio: 28538, antes: 47563, emoji: '💧', img: 'velum', fondo: '#fff', cat: 'piel' },
     serum: { nombre: 'Sérum antioxidante', detalle: 'Dermocosmética · 30 ml', precio: 26400, antes: 32900, emoji: '✨', cat: 'piel' },
-    micelar: { nombre: 'Agua micelar', detalle: 'Limpieza facial · 400 ml', precio: 11200, emoji: '🧖', cat: 'piel' },
+    micelar: { nombre: 'Aquaterma bruma facial hidratante', detalle: 'Bruma · uso diario', precio: 24500, antes: 35000, emoji: '🧖', img: 'aquaterma', cat: 'piel' },
     manos: { nombre: 'Crema de manos', detalle: 'Karité · 75 ml', precio: 6800, antes: 7900, emoji: '👐', cat: 'piel' },
     panales: { nombre: 'Pañales talle G', detalle: 'Pack × 36', precio: 21700, antes: 25500, emoji: '👶', cat: 'bebe' },
     toallitas: { nombre: 'Toallitas húmedas', detalle: 'Pack × 80', precio: 3900, antes: 4900, emoji: '🧻', cat: 'bebe' },
@@ -364,7 +365,7 @@
       carrito.clear();
       entrega.clear();
       carrito.set('parque:protector', 1);
-      carrito.set('alameda:jabon', 1);
+      carrito.set('alameda:labial', 1);
       entrega.set('parque', 'retiro');
       entrega.set('alameda', 'envio');
     };
@@ -453,6 +454,10 @@
       };
     };
     const coma = (n) => n.toFixed(1).replace('.', ',');
+    // Foto del producto genérico si existe; si no, su emoji.
+    const visual = (p, clase) => (p.img
+      ? `<img class="${clase} ${clase}--foto" src="./assets/productos/${p.img}.webp" alt="" loading="lazy" decoding="async">`
+      : `<span class="${clase}">${p.emoji}</span>`);
     const miles = (n) => n.toLocaleString('es-AR');
 
     function totales() {
@@ -511,9 +516,9 @@
       const off = descuento(p);
       const cerca = f.km <= 3;
       return `
-        <article class="deal" style="--c:${f.color};--t:${f.tint};--i:${i % LOTE}" aria-label="${p.nombre}, ${money.format(p.precio)}, de ${f.nombre}">
+        <article class="deal" style="--c:${f.color};--t:${p.fondo || f.tint};--i:${i % LOTE}" aria-label="${p.nombre}, ${money.format(p.precio)}, de ${f.nombre}">
           <div class="deal__img" aria-hidden="true">
-            <span class="deal__emoji">${p.emoji}</span>
+            ${visual(p, 'deal__emoji')}
             ${off ? `<span class="deal__off">-${off}%</span>` : ''}
             ${m.stock <= 5 ? `<span class="deal__low">⏳ Quedan ${m.stock}</span>` : ''}
           </div>
@@ -531,7 +536,8 @@
       const orden = (f) => ids.map((id) => [f, id]).sort((a, b) => hash(f.id + a[1]) - hash(f.id + b[1]));
       const otras = FARMACIAS.filter((f) => f !== actual).sort((a, b) => a.km - b.km);
       const resto = otras.flatMap(orden).sort((a, b) => hash(a[0].id + a[1] + 'x') - hash(b[0].id + b[1] + 'x'));
-      feedPares = orden(actual).concat(resto);
+      const propios = orden(actual).sort((x, y) => Number(Boolean(PRODUCTOS[y[1]].img)) - Number(Boolean(PRODUCTOS[x[1]].img)));
+      feedPares = propios.concat(resto);
       feedPos = 0;
     }
 
@@ -584,30 +590,21 @@
       storeEl.style.setProperty('--c', f.color);
       storeEl.style.setProperty('--t', f.tint);
       storeEl.dataset.estilo = f.estilo;
-      const flash = Object.keys(PRODUCTOS)
-        .filter((id) => PRODUCTOS[id].antes)
-        .sort((a, b) => descuento(PRODUCTOS[b]) - descuento(PRODUCTOS[a]) || hash(f.id + a) - hash(f.id + b))
-        .slice(0, 5);
+      const flash = Object.keys(PRODUCTOS).filter((id) => PRODUCTOS[id].img)
+        .sort((x, y) => descuento(PRODUCTOS[y]) - descuento(PRODUCTOS[x]));
       storeEl.innerHTML = `
-        <div class="store__hero">
-          <span class="store__mono" aria-hidden="true">${f.mono}</span>
-          <div class="store__id">
-            <p class="store__name">${f.nombre}</p>
-            <p class="store__meta">${f.barrio} · a ${f.distancia} de tu dirección</p>
-          </div>
-          ${f.cercana ? '<span class="store__badge">Más cercana</span>' : ''}
-        </div>
-        <div class="store__info">
-          <span class="store__status"><span class="status-dot" aria-hidden="true"></span>${f.estado}</span>
-          <span class="store__tagline">“${f.lema}”</span>
-        </div>
-
         <button type="button" class="promo" data-promo="solar" aria-label="Protectores y repelentes hasta 40% off. Ver ofertas de Sol y verano">
           <picture>
             <source media="(min-width: 1024px)" srcset="./assets/banner-protectores-ancho.webp" width="1600" height="330">
             <img src="./assets/banner-protectores.webp" width="640" height="200" alt="" decoding="async">
           </picture>
         </button>
+
+        <div class="store__info">
+          <span class="store__status"><span class="status-dot" aria-hidden="true"></span><b>${f.nombre}</b> · ${f.estado}</span>
+          <span class="store__tagline">“${f.lema}”</span>
+        </div>
+
 
         <div class="perks">
           <button type="button" class="perk perk--gift${regaloAbierto ? ' is-open' : ''}" data-gift ${regaloAbierto ? 'aria-disabled="true"' : ''}>
@@ -635,7 +632,7 @@
               const vendido = entre(f.id + id + 'f', 52, 94);
               return `
                 <article class="flash-card" aria-label="${p.nombre}, ${money.format(p.precio)}">
-                  <span class="flash-card__emoji" aria-hidden="true">${p.emoji}</span>
+                  <span class="flash-card__emoji" aria-hidden="true"${p.fondo ? ` style="background:${p.fondo}"` : ''}>${visual(p, 'flash-card__visual')}</span>
                   <span class="flash-card__off">-${descuento(p)}%</span>
                   <p class="flash-card__price">${money.format(p.precio)}</p>
                   <p class="flash-card__name">${p.nombre}</p>
@@ -840,7 +837,7 @@
           const p = PRODUCTOS[id];
           return `
             <li class="cart-item">
-              <span class="cart-item__icon cart-item__icon--emoji" aria-hidden="true">${p.emoji}</span>
+              <span class="cart-item__icon cart-item__icon--emoji" aria-hidden="true">${visual(p, 'cart-item__visual')}</span>
               <span class="cart-item__name">${p.nombre}${cupon && p.cat === 'solar' ? ' <small class="cart-item__tag">🎟️ -10%</small>' : ''}</span>
               <span class="cart-item__price">${money.format(p.precio * qty)}</span>
               <span class="qty">
