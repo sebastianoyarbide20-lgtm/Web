@@ -31,7 +31,7 @@ async function avisarPorWhatsApp(env, r) {
     r.envios ? `Envíos: ${r.envios}` : '',
     r.sistema ? `Sistema: ${r.sistema}` : '',
     `Origen: ${origen}`,
-    'Ver todas: https://aliar-rosario.aliarrosario.workers.dev/admin/',
+    'Ver todas: https://aliarargentina.app/admin/',
   ].filter(Boolean);
   const url = 'https://api.callmebot.com/whatsapp.php?phone=' + telefono
     + '&text=' + encodeURIComponent(lineas.join('\n').slice(0, 1500))

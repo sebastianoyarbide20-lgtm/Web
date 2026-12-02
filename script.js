@@ -381,7 +381,7 @@
 
     const setUrl = (key) => {
       const rutas = { tienda: actual.slug, carrito: 'carrito', recetas: 'recetas', campanas: 'campanas' };
-      if (urlEl) urlEl.textContent = `aliarrosario.com.ar/${rutas[key]}`;
+      if (urlEl) urlEl.textContent = `aliarargentina.app/${rutas[key]}`;
     };
 
     // Devuelve el foco a un control equivalente después de volver a dibujar
