@@ -25,7 +25,7 @@
     agendaUrl: '',
 
     // Cierre de inscripción (AAAA-MM-DD, hora de Argentina) para el contador de días.
-    cierreInscripcion: '2026-12-10',
+    cierreInscripcion: '2027-01-01',
 
     // ID del Píxel de Meta (Administrador de eventos de Meta → Orígenes de datos).
     // Vacío = el píxel no se carga. Solo números, por ejemplo '123456789012345'.
